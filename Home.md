@@ -1,0 +1,490 @@
+# 哲盟OIS API说明
+
+
+
+## 修订历史
+
+|版本号|修订时间|修订人|修订内容|
+| ------ | ---- | ---- | ---- | ---- |
+|1.0|2020-08-13|杜旭波|创建|
+|1.1|2020-12-17|杜旭波|增加测试对接说明|
+
+
+
+
+
+##  1对接说明
+
+请求projectUrl ：
+
+>  http://ois.intelink.net:8003/ois-web/ois
+> 账号：XXXXXX
+> 密码：XXXXXX
+>
+> #### 注意： 表单方式请求
+
+
+
+
+
+##  2.签名计算规则（仅限创建订单接口）
+### 2.1. 获取token 
+
+> 2.1.1.调用服务接口 （{{projectUrl}}/order/getAuth），传入分配好的appKey和appSecret,验证通过后返回access token
+
+### 2.2. 计算签名
+
+> 2.2.1. 拼接所有参数（表单参数和http header原始值） ，将所有参数自然排序，然后做拼接（参数无值的无需拼接）。如： a=1&b=2&c=3&d=4
+> 2.2.2. 将已经拼接好的参数字符串Base64. 如：Base64(str)
+> 2.2.3. 将Base64后的字符串+appSecret做MD5。 如：MD5（Base64(str)+appSecret）
+> 2.2.4. 将MD5后的字符串转换成大写
+
+### 2.3. token解析
+
+> 2.3.1. http header 中存在三个参数 token，sign，version；token 并非真正的token，只是在原始token基础之上做了层伪装。
+> 2.3.2.  token组成： 
+> {"timestamp":1584953245407,"nonce":"slnkda","token":"b535e97f-2293-4b8c-8bdd-b2e9fa96aa77"}
+> 2.3.3. 将组装token进行Base64. 如：Base64(token)
+> 2.3.4. 将 "a"->"-","c"->"#","x"->"^","M"->"$"字符替换
+
+### 2.4. http header 组成
+
+> http header 组成  (获取token以外的接口需要添加以下头信息)
+>
+> 2.4.1. token 伪装后的值
+> 2.4.2. sign 签名
+> 2.4.3. version 客户端版本
+
+### 2.5. 签名生成代码
+
+### 2.6测试对接要求
+
+> 2.6.1 测试单号要求 Test开头
+> 2.6.2 不要使用demo 中的 平台类型（platformType）需要找哲盟登记并提供
+
+
+
+## 验证授权
+
+
+
+### 请求地址
+
+> 请求地址： {{projectUrl}}/order/getAuth
+> 请求方式：GET
+
+### 请求参数
+
+| 字段名 | 类型   | 长度 | 校验 | 说明         |
+| ------ | ---- | ---- | ---- | ---- |
+|appKey|string |　|必填|账号|
+|appSecret|string |　|必填|密码|
+
+### 响应参数
+
+| 字段名 | 类型   | 长度 | 校验 | 说明         |
+| ------ | ---- | ---- | ---- | ---- |
+|ack|string |||验证结果|
+|coid|string |||物流公司编码|
+|clno|string |||客户编码|
+|token|string |||token|
+
+### 接口示例
+请求示例demo	
+
+	> {{projectUrl}}/order/getAuth?appKey=TEST01_00208&appSecret=9935d7f10280485580240638f98132f1
+
+
+
+成功响应demo
+
+> 		{
+> 			"body": {
+> 				"ack": "true",
+> 				"clno": "TEST0916",
+> 				"coid": "TESTCN",
+> 				“token”:“9935d7f101230485580240638f98132f1”
+> 			},
+> 			"message": "请求成功",
+> 			"result_code": 0
+> 		}
+
+
+失败响应demo
+
+```json
+ 	{
+			"body": {
+				"ack": "false",
+				"coid": ""
+				"clno": "",			
+			},
+			"message": "请求成功",
+			"result_code": 0
+		}
+```
+
+
+
+
+
+
+
+## 获取渠道列表
+### 请求地址
+
+> 请求地址：{{projectUrl}}/order/getProductList
+> 请求方式：GET
+
+### 请求参数
+
+| 字段名 | 类型   | 长度 | 校验 | 说明         |
+| ------ | -------- | ------ | -------- |
+| coid   | string   |        |          |
+
+### 响应参数
+
+| 字段名 | 类型   | 长度 | 校验 | 说明         |
+| ------- | -------- | ------ | -------- |
+| hubInId | string   |        |          |
+| name    | string   |        |          |
+| hubType | string   |        |          |
+
+### 请求示例
+请求demo
+
+> {{projectUrl}}/order/getProductList?coid=TESTCN
+
+
+
+成功响应demo
+
+```json
+{
+			"body": [
+				{
+				    "hubInId": 1001,
+					"name": "荷兰小包",
+					"hubType": "小包"
+				},
+				{
+					"hubInId": 1002,
+					"name": "深圳E邮宝"
+					"hubType": "小包"
+				},
+						],
+			"message": "请求成功",
+			"result_code": 0
+		}
+```
+
+
+
+失败响应demo
+	
+
+```json
+		{
+			"body": [],
+			"message": "请求成功",
+			"result_code": 0
+		}
+```
+
+
+
+
+
+## 获取label类型列表
+
+### 请求地址
+
+> 请求地址：{{projectUrl}}/order/getLabelType
+> 请求方式：GET
+
+### 请求参数
+
+| 字段名 | 类型   | 长度 | 校验 | 说明         |
+| ------ | ------ | ---- | ---- | ------------ |
+| coid   | string |      |      | 物流公司编号 |
+
+### 响应参数
+
+| 字段名 | 类型   | 长度 | 校验 | 说明                   |
+| ------ | ------ | ---- | ---- | ---------------------- |
+| id     | string |      |      |                        |
+| name   | string |      |      | Lable                  |
+| tplUrl | string |      |      | 文件下载地址           |
+| type   | string |      |      | Lable类型（A4，Lable） |
+
+
+
+### 接口示例
+
+请求demo	
+
+> {{projectUrl}}/order/getLabelType?coid=TESTCN
+
+
+
+成功响应demo
+		
+
+```json
+{
+    "body": [
+        {
+            "id": "",
+            "name": "一键打印LABEL",
+            "tplUrl": "",
+            "type": "LABEL"
+        },
+        {
+            "id": "",
+            "name": "一键打印A4",
+            "tplUrl": "",
+            "type": "A4"
+        }
+    ],
+    "message": "请求成功",
+    "result_code": 0
+}
+```
+
+
+失败响应demo
+		
+
+```json
+{
+    "body": [],
+    "message": "请求成功",
+    "result_code": 0
+}
+```
+
+## 创建订单
+
+### 请求地址
+
+>请求地址：{{projectUrl}}/order/createOrder
+>请求方式：POST
+
+
+
+### 请求参数
+
+| 字段名                     | 类型 | 长度       | 校验 | 说明                                                         |
+| -------------------------- | ---- | ---------- | ---- | ------------------------------------------------------------ |
+| platformType               | 必填 | string     | 10   | 平台类型                                                     |
+| referenceno                | 必填 | string     | 40   | 订单号码（必填）                                             |
+| refno                      |      | string     | 40   | 转单号码                                                     |
+| hubInCode                  | 必填 | string     | 20   | 指定路线                                                     |
+| pcs                        |      | Integer    | 11   | 件数（为空时，默认为1）                                      |
+| weig                       | 必填 | BigDecimal | 10,3 | 重量（必须>0并且<=999999）                                   |
+| goodsType                  |      | string     | 100  | 货物类型（为空时，默认为"普货"）                             |
+| codcharge                  |      | BigDecimal | 10,2 | 代收款                                                       |
+| codChargeCur               |      | string     | 10   | 代收币别（代收款>0时，必填）                                 |
+| remark                     |      | string     | 200  | 备注                                                         |
+| reName                     | 必填 | string     | 100  | 收件人（必填）                                               |
+| reCompany                  |      | string     | 90   | 收件公司                                                     |
+| reTel                      | 必填 | string     | 40   | 收件电话（必填）                                             |
+| retel2                     |      | string     | 40   | 收件手机                                                     |
+| reAddr                     | 必填 | string     | 500  | 收件地址（必填）                                             |
+| reAddr2                    |      | string     | 60   | 收件地址2                                                    |
+| reAddr3                    |      | string     | 60   | 收件地址3                                                    |
+| reCountryCode              | 必填 | string     | 20   | 收件国家二字码（必填）                                       |
+| reCountry                  |      | string     | 60   | 收件国家                                                     |
+| reState                    |      | string     | 80   | 收件州/省                                                    |
+| reCity                     |      | string     | 80   | 收件城市                                                     |
+| reDistrict                 |      | string     | 50   | 收件区县                                                     |
+| reHouseNo                  |      | string     | 50   | 收件门牌号                                                   |
+| reZip                      |      | string     | 10   | 收件邮编                                                     |
+| reEmail                    |      | string     | 100  | 收件邮箱                                                     |
+| reCode                     |      | string     | 50   | 收件税号                                                     |
+| decValueCur                | 必填 | string     | 10   | 申报币别                                                     |
+| oisInvoices. descrName     |      | string     | 200  | 中文品名                                                     |
+| oisInvoices. eDescrNamee   | 必填 | string     | 200  | 英文品名                                                     |
+| oisInvoices.qty            | 必填 | Integer    | 11   | 申报数量                                                     |
+| oisInvoices.price          | 必填 | BigDecimal | 10,3 | 申报单价                                                     |
+| oisInvoices.unit           |      | string     | 100  | 单位                                                         |
+| oisInvoices.hsCode         |      | string     | 100  | 海关编码                                                     |
+| oisInvoices.origin         |      | string     | 100  | 原产地                                                       |
+| oisInvoices.uses           |      | string     | 100  | 用途                                                         |
+| oisInvoices.material       |      | string     | 100  | 材质                                                         |
+| oisInvoices.brand          |      | string     | 100  | 品牌                                                         |
+| oisInvoices.sku            |      | string     | 100  | SKU                                                          |
+| oisInvoices.transactionUrl |      | string     | 500  | 商品链接地址                                                 |
+| oisInvoices.remark         |      | string     | 500  | 配货信息                                                     |
+| oisInvoices.nWeig          |      | BigDecimal | 10,3 | 毛重（单项品名）                                             |
+| oisInvoices.unitWeig       |      | BigDecimal | 10,3 | 单重量（单个数量）                                           |
+| oisInvoices.include        |      | string     | 100  | 货物包含                                                     |
+| oisInvoices.pcs            |      | Integer    | 11   | 包装件数                                                     |
+| sdName                     |      | string     | 100  | 寄件人                                                       |
+| sdCompany                  |      | string     | 90   | 寄件公司                                                     |
+| sdTel                      |      | string     | 40   | 寄件电话                                                     |
+| sdAddr                     |      | string     | 120  | 寄件地址                                                     |
+| sdCountry                  |      | string     | 60   | 寄件国家                                                     |
+| sdState                    |      | string     | 80   | 寄件州/省                                                    |
+| sdCity                     |      | string     | 80   | 寄件城市                                                     |
+| sdZip                      |      | string     | 10   | 寄件邮编                                                     |
+| sdEmail                    |      | string     | 100  | 寄件邮箱                                                     |
+| buyerId                    |      | string     | 100  | 买家ID                                                       |
+| sellerNick                 |      | string     | 50   | 卖家昵称                                                     |
+| isReturnsign               |      | string     | 10   | 是否退回（退回标志，默认N表示不退回，Y标表示退回）           |
+| labelUrl                   |      | string     | 300  | LABEL地址                                                    |
+| insurance                  |      | BigDecimal | 10,2 | 保险金额                                                     |
+| insuranceCur               |      | string     | 10   | 保险币别                                                     |
+| ccPayment                  |      | string     | 10   | 付款方式（为空时，默认为"PP";  选项值： PP_寄付，CC_到付， TP_第三方付） |
+| ccCharge                   |      | BigDecimal | 10,2 | 到付款                                                       |
+| ccChargeCur                |      | string     | 10   | 到付币别                                                     |
+| extra1                     |      | string     | 100  | 扩展字段1                                                    |
+| extra2                     |      | string     | 100  | 扩展字段2                                                    |
+| extra3                     |      | string     | 100  | 扩展字段3                                                    |
+| extra4                     |      | string     | 200  | 扩展字段4                                                    |
+| extra5                     |      | string     | 200  | 扩展字段5                                                    |
+
+### 响应参数
+
+| 字段名      | 类型   | 长度 | 校验                | 说明 |
+| ----------- | ------ | ---- | ------------------- | ---- |
+| referenceno | String |      | 订单号码            |      |
+| refno       | String |      | 转单号码            |      |
+| labelUrl    | String |      | Lable PDF打印地址   |      |
+| invoiceUrl  | String |      | Invoice PDF打印地址 |      |
+| orderId     | String |      | 订单id              |      |
+
+### 接口示例（注意：oisInvoices 为数组）
+
+> body1 ={
+>     "platformType":"QQZS",
+>     "referenceno":"8117473792353062104",
+>     "refno":"",
+>     "hubInCode":"4031",
+>     "pcs":1,
+>     "weig":32,
+>     "remark":"11111",
+>     "reName":"Gorgie",
+>     "reTel":"1305588581",
+>     "reTel2":"",
+>     "reAddr":"서울시중구퇴계로73길16 11층",
+>     "reAddr2":"11F,16, Toegye-ro 73-gil",
+>     "reCountryCode":"KR",
+>     "reState":"Gyeonggi-do",
+>     "reCity":"Goyang",
+>     "reZip":"43121",
+>     "reCode":"",
+>     "decValueCur":"USD",
+>     "oisInvoices":[
+>         {
+>             "descrName":"T恤",
+>             "eDescrNamee":"T-Shirts",
+>             "qty":1,
+>             "price":100,
+>             "hsCode":"123123",
+>             "sku":"001NewbornCode---01",
+>             "remark":"我是买家备注，请查看这：请包装安全再发货，谢谢"
+>         }
+>     ],
+>     "sdName":"QQZS",
+>     "sdTel":"42353546465467",
+>     "sdAddr":"XXX街道",
+>     "sdCountry":"CN",
+>     "sdState":"广东",
+>     "sdCity":"深圳",
+>     "sdZip":"46465",
+>     "isReturnsign":"N",
+>     "ccPayment":"PP",
+>     "codCharge":0,
+>     "codChargeCur":"USD"
+> }
+
+成功响应栏位
+
+> ​     referenceno		订单号码
+> ​			refno			转单号码
+> ​			labelUrl		    Lable PDF打印地址 
+> ​			invoiceUrl		Invoice PDF打印地址
+> ​			orderId			订单id 
+
+​				
+失败响应demo
+
+> {
+> 			"body": "平台类型<null>必填",
+> 			"message": "系统错误 [1597287682312McdHLZUl]",
+> 			"result_code": 1
+> 		}	
+> 		
+
+
+
+
+
+## 7.获取订单Lable
+
+### 请求地址
+
+> 请求地址：{{projectUrl}}/order/getLabel
+> 请求方式：GET
+
+### 请求参数
+
+| 字段名    | 类型   | 长度 | 校验 | 说明                                                         |
+| --------- | ------ | ---- | ---- | ------------------------------------------------------------ |
+| coid      | string |      |      | 物流公司编号                                                 |
+| printType | string |      |      | 打印类型，值可为LABEL、A4、INVOICE                           |
+| orderId   | string |      |      | 订单id                                                       |
+| Format    | string |      |      | pdf模板地址，用于生成Label的PDF模板URL地址，当Format参数有值时，PrintType参数无需给值 |
+
+### 响应参数
+
+| 字段名   | 类型   | 长度 | 校验 | 说明                           |
+| -------- | ------ | ---- | ---- | ------------------------------ |
+| ack      | string |      |      | 是否正常生成PDF文件            |
+| labelUrl | string |      |      | Label和Invoice的PDF文件URL地址 |
+
+### 接口示例
+
+
+
+成功响应demo
+
+```json
+{
+"body": {
+"ack": "true",
+"labelUrl": "http://ip:端口号/label.pdf"
+},
+"message": "请求成功",
+"result_code": 0
+}
+
+```
+
+
+
+失败响应demo
+
+```json
+{
+"body": "order_id无效！",
+"message": "请求成功",
+"result_code": 0
+}
+
+```
+
+
+
+## 其他注意事项
+
+> 1签名相关code
+>             INVALID_TOKEN(432, "无效TOKEN"),
+>             APP_AUTH_ERROR(1001, "AppKey或AppSecret错误,请检查！"),
+>             INVALID_TOKEN1(1002, "无效的 Access Token！"),
+>             ILLEGAL_REQ(1003, "非法请求！"),
+>             EXPIRED_REQ(1004, "请求已过期！"),
+>             SIGN_ERROR(1005, "非法请求！");
+> 	  2 当code= 1004或1005 就需要获取一次token	
+> 	  3 hubInCode 优先取值渠道列表中的hubInId	
