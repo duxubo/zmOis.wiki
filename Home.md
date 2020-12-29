@@ -1,5 +1,7 @@
 # 哲盟OIS API说明
 
+
+
 ## 修订历史
 |版本号|修订时间|修订人|修订内容|
 | ------ | ---- | ---- | ---- |
@@ -9,13 +11,17 @@
 
 
 
+
 ##  1对接说明
 
 请求projectUrl ：
 
 >  http://ois.intelink.net:8003/ois-web/ois
+>
 > 账号：XXXXXX
+> 
 > 密码：XXXXXX
+> 
 >
 > #### 注意： 表单方式请求
 
@@ -31,16 +37,22 @@
 ### 2.2. 计算签名
 
 > 2.2.1. 拼接所有参数（表单参数和http header原始值） ，将所有参数自然排序，然后做拼接（参数无值的无需拼接）。如： a=1&b=2&c=3&d=4
+>
 > 2.2.2. 将已经拼接好的参数字符串Base64. 如：Base64(str)
+>
 > 2.2.3. 将Base64后的字符串+appSecret做MD5。 如：MD5（Base64(str)+appSecret）
+>
 > 2.2.4. 将MD5后的字符串转换成大写
 
 ### 2.3. token解析
 
 > 2.3.1. http header 中存在三个参数 token，sign，version；token 并非真正的token，只是在原始token基础之上做了层伪装。
+>
 > 2.3.2.  token组成： 
 > {"timestamp":1584953245407,"nonce":"slnkda","token":"b535e97f-2293-4b8c-8bdd-b2e9fa96aa77"}
+>
 > 2.3.3. 将组装token进行Base64. 如：Base64(token)
+>
 > 2.3.4. 将 "a"->"-","c"->"#","x"->"^","M"->"$"字符替换
 
 ### 2.4. http header 组成
@@ -48,7 +60,9 @@
 > http header 组成  (获取token以外的接口需要添加以下头信息)
 >
 > 2.4.1. token 伪装后的值
+>
 > 2.4.2. sign 签名
+>
 > 2.4.3. version 客户端版本
 
 ### 2.5. 签名生成代码
@@ -56,6 +70,7 @@
 ### 2.6测试对接要求
 
 > 2.6.1 测试单号要求 Test开头
+>
 > 2.6.2 不要使用demo 中的 平台类型（platformType）需要找哲盟登记并提供
 
 
@@ -67,6 +82,7 @@
 ### 请求地址
 
 > 请求地址： {{projectUrl}}/order/getAuth
+>
 > 请求方式：GET
 
 ### 请求参数
@@ -88,7 +104,7 @@
 ### 接口示例
 请求示例demo	
 
-	> {{projectUrl}}/order/getAuth?appKey=TEST01_00208&appSecret=9935d7f10280485580240638f98132f1
+	{{projectUrl}}/order/getAuth?appKey=TEST01_00208&appSecret=9935d7f10280485580240638f98132f1
 
 
 
@@ -130,6 +146,7 @@
 ### 请求地址
 
 > 请求地址：{{projectUrl}}/order/getProductList
+>
 > 请求方式：GET
 
 ### 请求参数
@@ -196,6 +213,7 @@
 ### 请求地址
 
 > 请求地址：{{projectUrl}}/order/getLabelType
+>
 > 请求方式：GET
 
 ### 请求参数
@@ -264,6 +282,7 @@
 ### 请求地址
 
 >请求地址：{{projectUrl}}/order/createOrder
+>
 >请求方式：POST
 
 
@@ -422,6 +441,7 @@
 ### 请求地址
 
 > 请求地址：{{projectUrl}}/order/getLabel
+>
 > 请求方式：GET
 
 ### 请求参数
@@ -476,11 +496,19 @@
 ## 其他注意事项
 
 > 1签名相关code
->             INVALID_TOKEN(432, "无效TOKEN"),
->             APP_AUTH_ERROR(1001, "AppKey或AppSecret错误,请检查！"),
->             INVALID_TOKEN1(1002, "无效的 Access Token！"),
->             ILLEGAL_REQ(1003, "非法请求！"),
->             EXPIRED_REQ(1004, "请求已过期！"),
->             SIGN_ERROR(1005, "非法请求！");
-> 	  2 当code= 1004或1005 就需要获取一次token	
-> 	  3 hubInCode 优先取值渠道列表中的hubInId	
+>
+> ​         INVALID_TOKEN(432, "无效TOKEN"),
+>
+> ​         APP_AUTH_ERROR(1001, "AppKey或AppSecret错误,请检查！"),
+>
+> ​         INVALID_TOKEN1(1002, "无效的 Access Token！"),
+>
+> ​         ILLEGAL_REQ(1003, "非法请求！"),
+>
+> ​         EXPIRED_REQ(1004, "请求已过期！"),
+>
+> ​         SIGN_ERROR(1005, "非法请求！");
+>
+> ​	  2 当code= 1004或1005 就需要获取一次token	
+>
+> ​	  3 hubInCode 优先取值渠道列表中的hubInId	
