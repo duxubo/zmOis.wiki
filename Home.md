@@ -76,7 +76,7 @@
 
 
 
-## 验证授权
+## 3验证授权
 
 
 
@@ -111,16 +111,16 @@
 
 成功响应demo
 
-> 				{
-> 					"body": {
-> 						"ack": "true",
-> 						"clno": "TEST0916",
-> 						"coid": "TESTCN",
-> 						“token”:“9935d7f101230485580240638f98132f1”
-> 					},
-> 					"message": "请求成功",
-> 					"result_code": 0
-> 				}
+> 								{
+> 									"body": {
+> 										"ack": "true",
+> 										"clno": "TEST0916",
+> 										"coid": "TESTCN",
+> 										“token”:“9935d7f101230485580240638f98132f1”
+> 									},
+> 									"message": "请求成功",
+> 									"result_code": 0
+> 								}
 
 
 失败响应demo
@@ -143,7 +143,7 @@
 
 
 
-## 获取渠道列表
+## 4获取渠道列表
 ### 请求地址
 
 > 请求地址：{{projectUrl}}/order/getProductList
@@ -209,7 +209,7 @@
 
 
 
-## 获取label类型列表
+## 5获取label类型列表
 
 ### 请求地址
 
@@ -278,7 +278,7 @@
 }
 ```
 
-## 创建订单
+## 6创建订单
 
 ### 请求地址
 
@@ -379,61 +379,61 @@
 ### 接口示例（注意：oisInvoices 为数组）
 
 > body1 ={
->  "platformType":"QQZS",
->  "referenceno":"8117473792353062104",
->  "refno":"",
->  "hubInCode":"4031",
->  "pcs":1,
->  "weig":32,
->  "remark":"11111",
->  "reName":"Gorgie",
->  "reTel":"1305588581",
->  "reTel2":"",
->  "reAddr":"서울시중구퇴계로73길16 11층",
->  "reAddr2":"11F,16, Toegye-ro 73-gil",
->  "reCountryCode":"KR",
->  "reState":"Gyeonggi-do",
->  "reCity":"Goyang",
->  "reZip":"43121",
->  "reCode":"",
->  "decValueCur":"USD",
->  "oisInvoices":[
->      {
->          "descrName":"T恤",
->          "eDescrNamee":"T-Shirts",
->          "qty":1,
->          "price":100,
->          "hsCode":"123123",
->          "sku":"001NewbornCode---01",
->          "remark":"我是买家备注，请查看这：请包装安全再发货，谢谢"
->      }
->  ],
->  "sdName":"QQZS",
->  "sdTel":"42353546465467",
->  "sdAddr":"XXX街道",
->  "sdCountry":"CN",
->  "sdState":"广东",
->  "sdCity":"深圳",
->  "sdZip":"46465",
->  "isReturnsign":"N",
->  "ccPayment":"PP",
->  "codCharge":0,
->  "codChargeCur":"USD",
+> "platformType":"QQZS",
+> "referenceno":"8117473792353062104",
+> "refno":"",
+> "hubInCode":"4031",
+> "pcs":1,
+> "weig":32,
+> "remark":"11111",
+> "reName":"Gorgie",
+> "reTel":"1305588581",
+> "reTel2":"",
+> "reAddr":"서울시중구퇴계로73길16 11층",
+> "reAddr2":"11F,16, Toegye-ro 73-gil",
+> "reCountryCode":"KR",
+> "reState":"Gyeonggi-do",
+> "reCity":"Goyang",
+> "reZip":"43121",
+> "reCode":"",
+> "decValueCur":"USD",
+> "oisInvoices":[
+>   {
+>       "descrName":"T恤",
+>       "eDescrNamee":"T-Shirts",
+>       "qty":1,
+>       "price":100,
+>       "hsCode":"123123",
+>       "sku":"001NewbornCode---01",
+>       "remark":"我是买家备注，请查看这：请包装安全再发货，谢谢"
+>   }
+> ],
+> "sdName":"QQZS",
+> "sdTel":"42353546465467",
+> "sdAddr":"XXX街道",
+> "sdCountry":"CN",
+> "sdState":"广东",
+> "sdCity":"深圳",
+> "sdZip":"46465",
+> "isReturnsign":"N",
+> "ccPayment":"PP",
+> "codCharge":0,
+> "codChargeCur":"USD",
 >
->  "taxNoList": [
->         {
->             "no": "001",
->             "owner": "re",
->             "source": "print",
->             "type": "DAN"
->         },
->         {
->             "no": "001",
->             "owner": "sd",
->             "source": "print",
->             "type": "SDT"
->         }
->     ]
+> "taxNoList": [
+>      {
+>          "no": "001",
+>          "owner": "re",
+>          "source": "print",
+>          "type": "DAN"
+>      },
+>      {
+>          "no": "001",
+>          "owner": "sd",
+>          "source": "print",
+>          "type": "SDT"
+>      }
+>  ]
 >
 > }
 
@@ -489,7 +489,7 @@
 成功响应demo
 
 ```json
-{
+str={
 "body": {
 "ack": "true",
 "labelUrl": "http://ip:端口号/label.pdf"
@@ -515,22 +515,335 @@
 
 
 
+## 8.运单轨迹追踪
+
+### 请求地址
+
+> 请求地址：{{projectUrl}}/tms/expose/queryTraceoutList
+>
+> 请求方式：POST
+
+### 请求参数
+
+| 字段名    | 类型   | 长度 | 校验 | 说明                                                         |
+| --------- | ------ | ---- | ---- | ------------------------------------------------------------ |
+| noList    | string |      | 必填 | 单号集合（多个单号使用回车检分割）多个单号请将回车符转成URL编码，否则无法识别回车符 |
+| queryType | string |      | 必填 | 查询类型（1:运单号码、3:参考编号、5:转单号码）               |
+| companyNo | string |      | 必填 | 公司编码（找物流商IT提供）                                   |
+
+### 响应参数
+
+| 字段名         | 类型   | 长度 | 校验 | 说明         |
+| -------------- | ------ | ---- | ---- | ------------ |
+| createDatetime | Date   |      |      | 上传时间     |
+| ctrStation     | string |      |      | 跟踪记录     |
+| remark         | string |      |      | 转单号码     |
+| scanCode       | string |      |      | 扫描节点编码 |
+| scanDatetime   | Date   |      |      | 扫描时间     |
+| scanName       | string |      |      | 操作方式     |
+| scanStation    | string |      |      | 位置         |
+| scanStatus     | string |      |      | 跟踪状态     |
+| scanTime       | string |      |      | 时间         |
+| scanUserName   | string |      |      | 操作员       |
+
+
+
+### 接口示例
+
+请求demo
+
+```json
+body1={
+    "companyNo":"LHYTCN",
+    "custNo":"L03532",
+    "queryType":"1",
+    "noList":"401230701L"
+}
+
+```
+
+
+
+成功响应demo
+
+```json
+{
+    "result_code": 0,
+    "body": [ {
+            "createDatetime": 1625645929000,
+            "ctrStation": "",
+            "scanName": "系统产生",
+            "scanStation": "广州分拨",
+            "scanDatetime": 1625645929000,
+            "scanTime": "2021/07/07 03:18",
+            "scanStatus": "收货",
+            "remark": "【广州分拨】已收到快件",
+            "scanUserName": "杨贵颖",
+            "scanCode": "PU"
+        }  ],
+    "message": "请求成功"
+}
+
+```
+
+
+
+
+
+## 9.对外转单接口
+
+### 请求地址
+
+> 请求地址：{{projectUrl}}/tms/expose/queryRefnoList
+>
+> 请求方式：POST
+
+### 请求参数
+
+| 字段名    | 类型   | 长度 | 校验 | 说明                                                         |
+| --------- | ------ | ---- | ---- | ------------------------------------------------------------ |
+| jobnoStr  | string |      | 必填 | 单号集合（多个单号使用回车检分割）多个单号请将回车符转成URL编码，否则无法识别回车符 |
+| codeType  | string |      | 必填 | 查询类型（1:运单号码、3:参考编号）                           |
+| companyNo | string |      | 必填 | 公司编码（找物流商IT提供）                                   |
+
+### 响应参数
+
+| 字段名      | 类型   | 长度 | 校验 | 说明     |
+| ----------- | ------ | ---- | ---- | -------- |
+| jobno       | string |      |      | 运单编号 |
+| referenceno | string |      |      | 参考编号 |
+| refno       | string |      |      | 转单号码 |
+
+
+
+### 接口示例
+
+请求demo
+
+```json
+body1={
+    "companyNo":"LHYTCN",
+    "codeType":"1",
+    "jobnoStr":"401230701L"
+}
+```
+
+
+
+成功响应demo
+
+```json
+{
+    "result_code": 0,
+    "body": [
+        {
+            "refno": "8995651313",
+            "referenceno": "5385338954",
+            "jobno": "401230701L"
+        }
+    ],
+    "message": "请求成功"
+}
+
+```
+
+
+
+
+
+## 10.客户账单明细 
+
+### 请求地址
+
+> 请求地址：{{projectUrl}}/tms/expose/queryInvoiceDetailList
+>
+> 请求方式：POST
+
+### 请求参数
+
+| 字段名    | 类型   | 长度 | 校验 | 说明                           |
+| --------- | ------ | ---- | ---- | ------------------------------ |
+| companyNo | string |      | 必填 | 租户编码（每个租户的私有编码） |
+| custNo    | string |      | 必填 | 客户编码                       |
+| startDate | Date   |      | 必填 | 起始时间                       |
+| endDate   | Date   |      | 必填 | 终止时间                       |
+
+### 响应参数
+
+| 字段名      | 类型       | 长度 | 校验 | 说明     |
+| ----------- | ---------- | ---- | ---- | -------- |
+| jobno       | string     |      |      | 运单编号 |
+| referenceno | string     |      |      | 参考编号 |
+| ardedName   | string     |      |      | 科目名称 |
+| formula     | string     |      |      | 计算公式 |
+| charge      | BigDecimal |      |      | 金额     |
+| chargeCur   | string     |      |      | 币别     |
+| sdDate      | Date       |      |      | 寄件日期 |
+| remark      | string     |      |      | 账单备注 |
+
+
+
+### 接口示例
+
+请求demo
+
+```json
+ body1={  "companyNo":"LHYTCN",
+    "custNo":"L01329",
+    "startDate":"1626710400000",
+    "endDate":"1626948358735"
+}
+```
+
+
+
+成功响应demo
+
+```json
+{
+    "result_code": 0,
+    "body": [
+        {
+            "sdDate": 1626751223000,
+            "charge": 822.96,
+            "referenceno": "401243154L",
+            "jobno": "401243154L",
+            "formula": "(698.9)*1.1775",
+            "remark": "",
+            "chargeCur": "CNY",
+            "ardedName": "应收运费"
+        },
+        {
+            "sdDate": 1626751223000,
+            "charge": 161.50,
+            "referenceno": "401243154L",
+            "jobno": "401243154L",
+            "formula": "19*8.5",
+            "remark": "",
+            "chargeCur": "CNY",
+            "ardedName": "应收HKDHL旺季附加费"
+        },
+        {
+            "sdDate": 1626929222000,
+            "charge": 26.00,
+            "referenceno": "D4215064",
+            "jobno": "401246163L",
+            "formula": "",
+            "remark": "顺丰到付运费26元",
+            "chargeCur": "CNY",
+            "ardedName": "应收到付手续费"
+        }
+    ],
+    "message": "请求成功"
+}
+
+```
+
+
+
+
+
+## 11.报价对外查询
+
+### 请求地址
+
+> 请求地址：{{projectUrl}}/tms/expose/queryQuoteList
+>
+> 请求方式：POST
+
+### 请求参数
+
+| 字段名    | 类型       | 长度 | 校验 | 说明                       |
+| --------- | ---------- | ---- | ---- | -------------------------- |
+| custNo    | string     |      | 必填 | 客户编码                   |
+| statTime  | Date       |      | 必填 | 报价时间                   |
+| companyNo | string     |      | 必填 | 公司编码（找物流商IT提供） |
+| destNo    | string     |      | 必填 | 目的地编码                 |
+| weig      | BigDecimal |      | 必填 | 收费重                     |
+| packing   | string     |      | 必填 | 包装类型编码               |
+| reZip     | string     |      |      | 收件邮编                   |
+
+### 响应参数
+
+| 字段名              | 类型       | 长度 | 校验 | 说明         |
+| ------------------- | ---------- | ---- | ---- | ------------ |
+| code                | string     |      |      | 指定路线编码 |
+| name                | string     |      |      | 指定路线名称 |
+| weig                | BigDecimal |      |      | 收费重       |
+| standardFeeSum      | BigDecimal |      |      | 总费用CNY    |
+| otherFeeUnitSum     | BigDecimal |      |      | 单价CNY      |
+| standardCharge      | BigDecimal |      |      | 运费CNY      |
+| quoteFee            | BigDecimal |      |      | 原币运费     |
+| otherStandardFeeSum | BigDecimal |      |      | 附加费CNY    |
+| currency            | string     |      |      | 币别         |
+| formulaView         | string     |      |      | 费用计算公式 |
+
+
+
+### 接口示例
+
+请求demo
+
+```json
+body1={
+    "companyNo":"LHYTCN",
+    "custNo":"L01329",
+    "destNo":"AD",
+    "packing":"WPX",
+    "reZip":"100001",
+    "statNo":"ZB",
+    "statTime":1626925089646,
+    "weig":1
+}
+```
+
+
+
+成功响应demo
+
+```json
+{
+    "result_code": 0,
+    "body": [{
+            "divSize": 0.0,
+            "code": "DHL到付",
+            "quoteFee": 90.000,
+            "standardCharge": 90.000,
+            "name": "DHL到付",
+            "standardFeeSum": 90.00,
+            "currency": "CNY",
+            "otherFeeUnitSum": 90.00,
+            "weig": 1,
+            "otherStandardFeeSum": 0.00,
+            "formulaView": "90"
+        } ],
+    "message": "请求成功"
+}
+
+```
+
+
+
+
+
+
+
 ## 其他注意事项
 
 > 1签名相关code
 >
->       INVALID_TOKEN(432, "无效TOKEN"),
->     
->       APP_AUTH_ERROR(1001, "AppKey或AppSecret错误,请检查！"),
->     
->       INVALID_TOKEN1(1002, "无效的 Access Token！"),
->     
->       ILLEGAL_REQ(1003, "非法请求！"),
->     
->       EXPIRED_REQ(1004, "请求已过期！"),
->     
->       SIGN_ERROR(1005, "非法请求！");
->     
->       2 当code= 1004或1005 就需要获取一次token	
->     
->       3 hubInCode 优先取值渠道列表中的hubInId	
+>    INVALID_TOKEN(432, "无效TOKEN"),
+>
+>    APP_AUTH_ERROR(1001, "AppKey或AppSecret错误,请检查！"),
+>
+>    INVALID_TOKEN1(1002, "无效的 Access Token！"),
+>
+>    ILLEGAL_REQ(1003, "非法请求！"),
+>
+>    EXPIRED_REQ(1004, "请求已过期！"),
+>
+>    SIGN_ERROR(1005, "非法请求！");
+>
+>    2 当code= 1004或1005 就需要获取一次token	
+>
+>    3 hubInCode 优先取值渠道列表中的hubInId	
