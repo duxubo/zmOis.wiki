@@ -520,7 +520,7 @@ str={
 
 ### 请求地址
 
-> 请求地址：{{projectUrl}}/tms/expose/queryTraceoutList
+> 请求地址：http://ois.intelink.net:8003/ois-web/tms/expose/queryTraceoutList
 >
 > 请求方式：POST
 
@@ -595,7 +595,7 @@ body1={
 
 ### 请求地址
 
-> 请求地址：{{projectUrl}}/tms/expose/queryRefnoList
+> 请求地址：http://ois.intelink.net:8003/ois-web/tms/expose/queryRefnoList
 >
 > 请求方式：POST
 
@@ -656,7 +656,7 @@ body1={
 
 ### 请求地址
 
-> 请求地址：{{projectUrl}}/tms/expose/queryInvoiceDetailList
+> 请求地址：http://ois.intelink.net:8003/ois-web/tms/expose/queryInvoiceDetailList
 >
 > 请求方式：POST
 
@@ -748,7 +748,7 @@ body1={
 
 ### 请求地址
 
-> 请求地址：{{projectUrl}}/tms/expose/queryQuoteList
+> 请求地址：http://ois.intelink.net:8003/ois-web/tms/expose/queryQuoteList
 >
 > 请求方式：POST
 
