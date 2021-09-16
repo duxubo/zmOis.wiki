@@ -149,7 +149,7 @@
 
 > 请求地址：{{projectUrl}}/order/getProductList
 >
-> 请求方式：GET
+> 请求方式：POST
 
 ### 请求参数
 
