@@ -469,7 +469,7 @@ coid=TESTCN
 
 > 请求地址：{{projectUrl}}/order/getLabel
 >
-> 请求方式：GET
+> 请求方式：GET/POST 推荐
 
 ### 请求参数
 
