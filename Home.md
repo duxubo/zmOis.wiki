@@ -384,7 +384,7 @@ coid=TESTCN
 ### 接口示例（注意：oisInvoices 为数组）
 
 > body1 ={
-> "platformType":"QQZS",
+> "platformType":"ZYXT",
 > "referenceno":"8117473792353062104",
 > "refno":"",
 > "hubInCode":"4031",
