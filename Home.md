@@ -376,6 +376,7 @@
 | labelUrl    | String |      | Lable PDF打印地址   |      |
 | invoiceUrl  | String |      | Invoice PDF打印地址 |      |
 | orderId     | String |      | 订单id              |      |
+| oddNo     | String |      | 代理单号             |      |
 
 ### 接口示例（注意：oisInvoices 为数组）
 
