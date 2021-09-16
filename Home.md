@@ -168,7 +168,8 @@
 ### 请求示例
 请求demo
 
-> {{projectUrl}}/order/getProductList?coid=TESTCN
+> {{projectUrl}}/order/getProductList
+coid=TESTCN
 
 
 
