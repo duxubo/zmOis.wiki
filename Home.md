@@ -112,7 +112,7 @@
 
 
 
-成功响应demo
+成功响应demo   demo 中的getToken 方法使用该接口返回的token 需要解析token
 
 > 								{
 > 									"body": {
