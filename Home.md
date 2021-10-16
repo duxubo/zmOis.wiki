@@ -340,13 +340,11 @@ coid=TESTCN
 | oisInvoices.unitWeig        |      | BigDecimal | 10,3 | 单重量（单个数量）                                           |
 | oisInvoices.include         |      | string     | 100  | 货物包含                                                     |
 | oisInvoices.pcs             |      | Integer    | 11   | 包装件数                                                     |
-
 | pieces.actual             |  必填    | BigDecimal | 10,3   |    实重                                                |
 | pieces.length             |  必填    | BigDecimal | 10,3   |      长                                              |
 | pieces.width             |  必填    | BigDecimal | 10,3   |     宽                                               |
 | pieces.height             |  必填    | BigDecimal | 10,3   |     高                                               |
 | pieces.remark             |      | string| 200   |     备注                                               |
-
 | sdName                      |      | string     | 100  | 寄件人                                                       |
 | sdCompany                   |      | string     | 90   | 寄件公司                                                     |
 | sdTel                       |      | string     | 40   | 寄件电话                                                     |
@@ -425,7 +423,7 @@ coid=TESTCN
 > "length": 99,
 > "width": 99,
 > "height": 4,
-> "remark":"备注",
+> "remark":"备注"
 > }],
 > "sdName":"QQZS",
 > "sdTel":"42353546465467",
