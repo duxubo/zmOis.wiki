@@ -10,6 +10,7 @@
 | 1.2    | 2020-07-05 | 杜旭波 | 增加税号列表处理栏位                                |
 | 1.3    | 2020-07-05 | 杜旭波 | 增加运单轨迹 对外转单 客户账单明细 报价对外查询接口 |
 | 1.4    | 2021-09-16 | 杜旭波 | 增加get请求时，需要把？后的参数参与签名计算否则报非法请求|
+| 1.5    | 2021-10-16 | 杜旭波 | 增加单件信息相关节点|
 
 
 
@@ -340,11 +341,11 @@ coid=TESTCN
 | oisInvoices.unitWeig        |      | BigDecimal | 10,3 | 单重量（单个数量）                                           |
 | oisInvoices.include         |      | string     | 100  | 货物包含                                                     |
 | oisInvoices.pcs             |      | Integer    | 11   | 包装件数                                                     |
-| pieces.actual             |  必填    | BigDecimal | 10,3   |    实重                                                |
-| pieces.length             |  必填    | BigDecimal | 10,3   |      长                                              |
-| pieces.width             |  必填    | BigDecimal | 10,3   |     宽                                               |
-| pieces.height             |  必填    | BigDecimal | 10,3   |     高                                               |
-| pieces.remark             |      | string| 200   |     备注                                               |
+| pieces.actual             |  必填    | BigDecimal | 10,3   |    单件信息.实重                                                |
+| pieces.length             |  必填    | BigDecimal | 10,3   |    单件信息.长                                              |
+| pieces.width             |  必填    | BigDecimal | 10,3   |     单件信息.宽                                               |
+| pieces.height             |  必填    | BigDecimal | 10,3   |    单件信息.高                                               |
+| pieces.remark             |      | string| 200   |     单件信息.备注                                               |
 | sdName                      |      | string     | 100  | 寄件人                                                       |
 | sdCompany                   |      | string     | 90   | 寄件公司                                                     |
 | sdTel                       |      | string     | 40   | 寄件电话                                                     |
