@@ -54,6 +54,7 @@
 >
 > 2.3.2.  token组成： 
 > {"timestamp":1584953245407,"nonce":"slnkda","token":"b535e97f-2293-4b8c-8bdd-b2e9fa96aa77"}
+> timestamp 为当前时间戳;   nonce 可以固定slnkda;  token取2.1返回
 >
 > 2.3.3. 将组装token进行Base64. 如：Base64(token)
 >
