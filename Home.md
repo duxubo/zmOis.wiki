@@ -36,8 +36,8 @@
 
 
 
-##  2.签名计算规则（仅限创建订单接口）
-### 2.1. 获取token 
+##  2.签名计算规则
+### 2.1. 获取token  
 
 > 2.1.1.调用服务接口 （{{projectUrl}}/order/getAuth），传入分配好的appKey和appSecret,验证通过后返回access token
 
