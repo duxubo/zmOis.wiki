@@ -493,7 +493,7 @@ coid=TESTCN
 | 字段名    | 类型   | 长度 | 校验 | 说明                                                         |
 | --------- | ------ | ---- | ---- | ------------------------------------------------------------ |
 | coid      | string |      |      | 物流公司编号                                                 |
-| printType | string |      |      | 打印类型，值可为LABEL、A4、INVOICE                           |
+| printType | string |      |      | 打印类型，值可为LABEL、A4                           |
 | orderId   | string |      |      | 订单id                                                       |
 | Format    | string |      |      | pdf模板地址，用于生成Label的PDF模板URL地址，当Format参数有值时，PrintType参数无需给值 |
 
