@@ -23,7 +23,7 @@
 
 请求projectUrl ：
 
->  http://ois.intelink.net:8003/ois-web/ois
+>  http://ois.intelink.net:8003/ois-web/
 >
 >  账号：XXXXXX
 >
@@ -40,7 +40,7 @@
 ##  [参考demo URL] https://gitee.com/adxb/zmPrint
 ### 2.1. 获取token  
 
-> 2.1.1.调用服务接口 （{{projectUrl}}/order/getAuth），传入分配好的appKey和appSecret,验证通过后返回access token
+> 2.1.1.调用服务接口 （{{projectUrl}}ois/order/getAuth），传入分配好的appKey和appSecret,验证通过后返回access token
 
 ### 2.2. 计算签名
 
@@ -90,7 +90,7 @@
 
 ### 请求地址
 
-> 请求地址： {{projectUrl}}/order/getAuth
+> 请求地址： {{projectUrl}}ois/order/getAuth
 >
 > 请求方式：GET
 
@@ -113,7 +113,7 @@
 ### 接口示例
 请求示例demo	
 
-	{{projectUrl}}/order/getAuth?appKey=TEST01_00208&appSecret=9935d7f10280485580240638f98132f1
+	{{projectUrl}}ois/order/getAuth?appKey=TEST01_00208&appSecret=9935d7f10280485580240638f98132f1
 
 
 
@@ -154,7 +154,7 @@
 ## 4获取渠道列表
 ### 请求地址
 
-> 请求地址：{{projectUrl}}/order/getProductList
+> 请求地址：{{projectUrl}}ois/order/getProductList
 >
 > 请求方式：POST
 
@@ -175,7 +175,7 @@
 ### 请求示例
 请求demo
 
-> {{projectUrl}}/order/getProductList
+> {{projectUrl}}ois/order/getProductList
 coid=TESTCN
 
 
@@ -222,7 +222,7 @@ coid=TESTCN
 
 ### 请求地址
 
-> 请求地址：{{projectUrl}}/order/getLabelType
+> 请求地址：{{projectUrl}}ois/order/getLabelType
 >
 > 请求方式：GET
 
@@ -247,7 +247,7 @@ coid=TESTCN
 
 请求demo	
 
-> {{projectUrl}}/order/getLabelType?coid=TESTCN
+> {{projectUrl}}ois/order/getLabelType?coid=TESTCN
 
 
 
@@ -291,7 +291,7 @@ coid=TESTCN
 
 ### 请求地址
 
->请求地址：{{projectUrl}}/order/createOrder
+>请求地址：{{projectUrl}}ois/order/createOrder
 >
 >请求方式：POST
 
@@ -329,9 +329,9 @@ coid=TESTCN
 | reCode                      |      | string     | 50   | 收件税号                                                     |
 | decValueCur                 | 必填 | string     | 10   | 申报币别                                                     |
 | oisInvoices. descrName      |      | string     | 200  | 中文品名                                                     |
-| oisInvoices. eDescrNamee    | 必填 | string     | 200  | 英文品名                                                     |
-| oisInvoices.qty             | 必填 | Integer    | 11   | 申报数量                                                     |
-| oisInvoices.price           | 必填 | BigDecimal | 10,3 | 申报单价                                                     |
+| oisInvoices. eDescrNamee    | 有invoice数据时必填 | string     | 200  | 英文品名                                                     |
+| oisInvoices.qty             | 有invoice数据时必填 | Integer    | 11   | 申报数量                                                     |
+| oisInvoices.price           | 有invoice数据时必填 | BigDecimal | 10,3 | 申报单价                                                     |
 | oisInvoices.unit            |      | string     | 100  | 单位                                                         |
 | oisInvoices.hsCode          |      | string     | 100  | 海关编码                                                     |
 | oisInvoices.origin          |      | string     | 100  | 原产地                                                       |
@@ -345,10 +345,10 @@ coid=TESTCN
 | oisInvoices.unitWeig        |      | BigDecimal | 10,3 | 单重量（单个数量）                                           |
 | oisInvoices.include         |      | string     | 100  | 货物包含                                                     |
 | oisInvoices.pcs             |      | Integer    | 11   | 包装件数                                                     |
-| pieces.actual             |  必填    | BigDecimal | 10,3   |    单件信息.实重                                                |
-| pieces.length             |  必填    | BigDecimal | 10,3   |    单件信息.长                                              |
-| pieces.width             |  必填    | BigDecimal | 10,3   |     单件信息.宽                                               |
-| pieces.height             |  必填    | BigDecimal | 10,3   |    单件信息.高                                               |
+| pieces.actual             |  有单件数据时必填    | BigDecimal | 10,3   |    单件信息.实重                                                |
+| pieces.length             |  有单件数据时必填    | BigDecimal | 10,3   |    单件信息.长                                              |
+| pieces.width             |  有单件数据时必填    | BigDecimal | 10,3   |     单件信息.宽                                               |
+| pieces.height             |  有单件数据时必填    | BigDecimal | 10,3   |    单件信息.高                                               |
 | pieces.remark             |      | string| 200   |     单件信息.备注                                               |
 | sdName                      |      | string     | 100  | 寄件人                                                       |
 | sdCompany                   |      | string     | 90   | 寄件公司                                                     |
@@ -373,9 +373,9 @@ coid=TESTCN
 | extra3                      |      | string     | 100  | 扩展字段3                                                    |
 | extra4                      |      | string     | 200  | 扩展字段4                                                    |
 | extra5                      |      | string     | 200  | 扩展字段5                                                    |
-| taxNoList.owner             | 必填 | string     | 5    | 寄件sd/收件re                                                |
-| taxNoList.no                | 必填 | string     | 30   | 税号                                                         |
-| taxNoList.type              | 必填 | string     | 30   | 税号类型EOR/VAT/SDT/IOSS ....                                |
+| taxNoList.owner             | 有税号数据时必填 | string     | 5    | 寄件sd/收件re                                                |
+| taxNoList.no                | 有税号数据时必填 | string     | 30   | 税号                                                         |
+| taxNoList.type              | 有税号数据时必填 | string     | 30   | 税号类型EOR/VAT/SDT/IOSS ....                                |
 | taxNoList.issuerCountryCode |      | string     | 30   | 发行国家简码                                                 |
 
 
@@ -484,7 +484,7 @@ coid=TESTCN
 
 ### 请求地址
 
-> 请求地址：{{projectUrl}}/order/getLabel
+> 请求地址：{{projectUrl}}ois/order/getLabel
 >
 > 请求方式：GET/POST 推荐
 
@@ -541,7 +541,7 @@ str={
 
 ### 请求地址
 
-> 请求地址：http://ois.intelink.net:8003/ois-web/tms/expose/queryTraceoutList
+> 请求地址：{{projectUrl}}/tms/expose/queryTraceoutList
 >
 > 请求方式：POST
 
@@ -616,7 +616,7 @@ body1={
 
 ### 请求地址
 
-> 请求地址：http://ois.intelink.net:8003/ois-web/tms/expose/queryRefnoList
+> 请求地址：{{projectUrl}}tms/expose/queryRefnoList
 >
 > 请求方式：POST
 
@@ -677,7 +677,7 @@ body1={
 
 ### 请求地址
 
-> 请求地址：http://ois.intelink.net:8003/ois-web/tms/expose/queryInvoiceDetailList
+> 请求地址：{{projectUrl}}tms/expose/queryInvoiceDetailList
 >
 > 请求方式：POST
 
@@ -769,7 +769,7 @@ body1={
 
 ### 请求地址
 
-> 请求地址：http://ois.intelink.net:8003/ois-web/tms/expose/queryQuoteList
+> 请求地址：{{projectUrl}}tms/expose/queryQuoteList
 >
 > 请求方式：POST
 
