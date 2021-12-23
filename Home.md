@@ -551,22 +551,22 @@ str={
 | --------- | ------ | ---- | ---- | ------------------------------------------------------------ |
 | noList    | string |      | 必填 | 单号集合（多个单号使用回车检分割）多个单号请将回车符转成URL编码，否则无法识别回车符 |
 | queryType | string |      | 必填 | 查询类型（1:运单号码、3:参考编号、5:转单号码）               |
-| companyNo | string |      | 必填 | 公司编码（找物流商IT提供）                                   |
+| companyNo | string |      |  | 公司编码（找物流商IT提供）【已废弃】                                   |
 
 ### 响应参数
 
 | 字段名         | 类型   | 长度 | 校验 | 说明         |
 | -------------- | ------ | ---- | ---- | ------------ |
-| createDatetime | Date   |      |      | 上传时间     |
-| ctrStation     | string |      |      | 跟踪记录     |
-| remark         | string |      |      | 转单号码     |
-| scanCode       | string |      |      | 扫描节点编码 |
 | scanDatetime   | Date   |      |      | 扫描时间     |
-| scanName       | string |      |      | 操作方式     |
 | scanStation    | string |      |      | 位置         |
-| scanStatus     | string |      |      | 跟踪状态     |
-| scanTime       | string |      |      | 时间         |
-| scanUserName   | string |      |      | 操作员       |
+| remark         | string |      |      | 轨迹描述     |
+| scanCode       | string |      |      | 扫描节点编码 |
+| scanName       | string |      |      | 扫描节点名称    |
+| createDatetime | Date   |      |      | 上传时间 【已废弃】    |
+| ctrStation     | string |      |      | 跟踪记录 【已废弃】     |
+| scanStatus     | string |      |      | 跟踪状态  【已废弃】    |
+| scanTime       | string |      |      | 时间  【已废弃】        |
+| scanUserName   | string |      |      | 操作员 【已废弃】       |
 
 
 
@@ -626,7 +626,7 @@ body1={
 | --------- | ------ | ---- | ---- | ------------------------------------------------------------ |
 | jobnoStr  | string |      | 必填 | 单号集合（多个单号使用回车检分割）多个单号请将回车符转成URL编码，否则无法识别回车符 |
 | codeType  | string |      | 必填 | 查询类型（1:运单号码、3:参考编号）                           |
-| companyNo | string |      | 必填 | 公司编码（找物流商IT提供）                                   |
+| companyNo | string |      |  | 公司编码（找物流商IT提供）【已废弃】                                   |
 
 ### 响应参数
 
@@ -685,8 +685,8 @@ body1={
 
 | 字段名    | 类型   | 长度 | 校验 | 说明                           |
 | --------- | ------ | ---- | ---- | ------------------------------ |
-| companyNo | string |      | 必填 | 租户编码（每个租户的私有编码） |
-| custNo    | string |      | 必填 | 客户编码                       |
+| companyNo | string |      |  | 租户编码（每个租户的私有编码）【已废弃】 |
+| custNo    | string |      |  | 客户编码  【已废弃】   |
 | startDate | Date   |      | 必填 | 起始时间                       |
 | endDate   | Date   |      | 必填 | 终止时间                       |
 
@@ -777,9 +777,9 @@ body1={
 
 | 字段名    | 类型       | 长度 | 校验 | 说明                       |
 | --------- | ---------- | ---- | ---- | -------------------------- |
-| custNo    | string     |      | 必填 | 客户编码                   |
+| custNo    | string     |      |  | 客户编码  【已废弃】                 |
 | statTime  | Date       |      | 必填 | 报价时间                   |
-| companyNo | string     |      | 必填 | 公司编码（找物流商IT提供） |
+| companyNo | string     |      |  | 公司编码（找物流商IT提供）【已废弃】 |
 | destNo    | string     |      | 必填 | 目的地编码                 |
 | weig      | BigDecimal |      | 必填 | 收费重                     |
 | packing   | string     |      | 必填 | 包装类型编码               |
@@ -844,10 +844,11 @@ body1={
 
 ```
 
-
+## 12.单件信息查询
 请求地址
 
-`/expose/queryPcsData`
+> 请求地址：{{projectUrl}}tms/expose/queryPcsData
+>
 
 请求方式`post`
 
@@ -855,8 +856,9 @@ body1={
 
 | 字段名    | 类型 |  长度    | 必填 | 单号                               |
 | -------- | ------ | ---- | ---- | ---------------------------------- |
-| codeType | string |      | 必填 | 查询类型（1:运单号码、3:参考编号） |
 | jobno    | string |      | 必填 | 单号                               |
+| codeType | string |      | 必填 | 查询类型（1:运单号码、3:参考编号） |
+
 
 
 
@@ -869,6 +871,13 @@ body1={
 | height | Double |      |      | 高（cm）   |
 | actual | Double |      |      | 实重（kg） |
 
+
+请求demo
+
+body1={
+    "jobno":"test123",
+    "custNo":"1"
+}
 成功响应demo
 
 ```json
