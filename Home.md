@@ -845,7 +845,47 @@ body1={
 ```
 
 
+请求地址
 
+`/expose/queryPcsData`
+
+请求方式`post`
+
+请求参数
+
+| 字段名    | 类型 |  长度    | 必填 | 单号                               |
+| -------- | ------ | ---- | ---- | ---------------------------------- |
+| codeType | string |      | 必填 | 查询类型（1:运单号码、3:参考编号） |
+| jobno    | string |      | 必填 | 单号                               |
+
+
+
+响应参数
+
+| 字段名 | 类型   | 长度 | 校验 | 说明       |
+| ------ | ------ | ---- | ---- | ---------- |
+| length | Double |      |      | 长（cm）   |
+| width  | Double |      |      | 宽（cm）   |
+| height | Double |      |      | 高（cm）   |
+| actual | Double |      |      | 实重（kg） |
+
+成功响应demo
+
+```json
+{
+    "body": [
+        {
+            "actual": 10,
+            "height": 10,
+            "length": 10,
+            "width": 10
+        }
+    ],
+    "message": "请求成功",
+    "result_code": 0,
+    "traceId": "1640154701712MePHwxDG"
+}
+```
 
 
 
