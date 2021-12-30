@@ -92,7 +92,7 @@
 ### 请求地址
 
 > 请求地址： {{projectUrl}}ois/order/getAuth
->
+> 切记当前接口的返回值要解析token处理【demo 中的接口和此接口返回结果不一致】
 > 请求方式：GET
 
 ### 请求参数
