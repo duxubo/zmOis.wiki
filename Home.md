@@ -392,8 +392,8 @@ coid=TESTCN
 | ----------- | ------ | ---- | ------------------- | ---- |
 | referenceno | String |      | 订单号码            |      |
 | refno       | String |      | 转单号码            |      |
-| labelUrl    | String |      | Lable PDF打印地址   |      |
-| invoiceUrl  | String |      | Invoice PDF打印地址 |      |
+| labelUrl    | String |      | Lable PDF打印地址   |  创建订单接口返回的label,具有场景局限，要求使用【获取订单Lable】接口获取    |
+| invoiceUrl  | String |      | Invoice PDF打印地址 |  创建订单接口返回的label,具有场景局限，要求使用【获取订单Lable】接口获取    |
 | orderId     | String |      | 订单id              |      |
 | oddNo     | String |      | 代理单号             |      |
 
