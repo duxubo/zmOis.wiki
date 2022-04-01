@@ -397,7 +397,7 @@ coid=TESTCN
 | orderId     | String |      | 订单id              |      |
 | oddNo     | String |      | 代理单号             |      |
 
-### 接口示例（注意：oisInvoices 为数组）
+### 接口示例（注意：oisInvoices 为数组,taxNoList和reCode 两者只能选择一个，推荐使用taxNoList，reCode 只做兼容）
 
 > body1 ={
 > "platformType":"ZYXT",
