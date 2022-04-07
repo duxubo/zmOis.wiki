@@ -395,7 +395,7 @@ coid=TESTCN
 | labelUrl    | String |      | Lable PDF打印地址   |  创建订单接口返回的label,具有场景局限，要求使用【获取订单Lable】接口获取    |
 | invoiceUrl  | String |      | Invoice PDF打印地址 |  创建订单接口返回的label,具有场景局限，要求使用【获取订单Lable】接口获取    |
 | orderId     | String |      | 订单id              |      |
-| oddNo     | String |      | 代理单号             |      |
+| oddNo     | String |      | 运单号码             |      |
 
 ### 接口示例（注意：oisInvoices 为数组,taxNoList和reCode 两者只能选择一个，推荐使用taxNoList，reCode 只做兼容）
 
